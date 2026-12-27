@@ -1,0 +1,159 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=.88in,right=.88in,top=.90in,bottom=.86in,headheight=15pt,headsep=19pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,fontspec,microtype,fancyhdr,xcolor,hyperref}
+\setsansfont{Lato}[Scale=0.94]
+\definecolor{ink}{HTML}{142F3C}
+\definecolor{sea}{HTML}{096F72}
+\definecolor{soft}{HTML}{516B76}
+\definecolor{fog}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdfauthor={Randal S. Pope},pdftitle={Perfect hexagons have side at least 50}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{sea}DISCRETE GEOMETRY\quad / \quad TRIANGULAR LATTICE}
+\fancyhead[R]{\small\sffamily\color{soft}Research note\quad 26 December 2026}
+\fancyfoot[L]{\small\sffamily\color{soft}Lattice hexagons\quad / \quad Perfect partitions}
+\fancyfoot[R]{\small\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\page}[2]{\newpage{\sffamily\bfseries\color{sea}\small #1\par}\vspace{1pt}{\sffamily\bfseries\LARGE\color{ink}#2\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\sffamily\bfseries\large\color{sea}#1\par}\nopagebreak}
+\newcommand{\key}[1]{\textsf{\bfseries\color{sea}#1}}
+\newcommand{\captext}[1]{\par{\small\sffamily\color{soft}#1\par}}
+\newcommand{\bx}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup}
+\newcommand{\ord}{\nu_2}
+\newcommand{\rad}{\mathcal H}
+\newcommand{\ww}{\mathcal W}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\mathbb N}
+\newcommand{\cl}[1]{\texttt{#1}}
+\newcommand{\fin}{\hfill$\square$}
+
+\raggedbottom
+\begin{document}\color{ink}
+{\sffamily\bfseries\fontsize{26}{30}\selectfont Perfect hexagons have side at least 50\par}
+{\sffamily\large\color{sea}A boundary argument and exhaustive searches for the Sophie Taeuber-Arp problem\par}
+\vspace{3pt}
+{\sffamily\bfseries Randal S. Pope \quad \normalfont\sffamily\small \href{https://github.com/ecological/taeuber-arp-hexagons}{ecological/taeuber-arp-hexagons}\par}
+\bx{\key{Computational result.} A regular hexagon of integer side $1\le n\le49$ on the triangular lattice has no partition into two or more pairwise noncongruent convex polyiamonds of the same area. For the least side admitting such a partition this gives
+\[
+                       50\ \le\ n_{\mathrm{perfect}}\ \le\ 504.
+\]
+The lower endpoint is a search bound. No perfect tiling of side 50 is asserted.}
+\sub{Which cases were left?}
+Areas count elementary triangles. Reflection is allowed in congruence. Every possible common area $A$ is a proper divisor of $6\cdot48^2=13\,824$. Of 39 divisors, 27 yield fewer distinct candidate shapes than the required $k=13\,824/A$. Ten further piece counts were excluded by earlier complete searches. The two remaining counts are settled as follows.
+\begin{center}\small
+\begin{tabular}{@{}rrrrlr@{}}
+\toprule
+$k$ & $A$ & Classes & Templates & Starts exhausted & Nodes\\
+\midrule
+24 &576&42&287&159 of 159, all corners & 12,115,287,821\\
+32 &432&35&216&22 of 22, positive score & 2,493,138,399\\
+\bottomrule
+\end{tabular}
+\end{center}
+\captext{Counts sum a single conclusive traversal for each rank. The node counters exclude the empty board. Repeated work, capped attempts and the separate ordinary search for 32 pieces are omitted.}
+\sub{How to interpret the result}
+For 24 pieces, an exhaustive search using every type of corner suffices. For 32 pieces, a counting argument forces a tile at a board corner with an acute angle at the other end of at least one of its two boundary edges. That restriction cuts 121 possible starts to 22. Pages 2--3 give the proof and explain why every solution would appear in the search.
+
+The lower bound uses the archived searches for the other cases, including side 49, whose six surviving divisor cases all finished. The archive includes the earlier logs and rechecks them. Through side 49 there are 1,027 proper-divisor cases in total. Of these, 755 fail the class count and 272 require placement searches. The upper bound is \href{https://github.com/ErikaRoldanRoa/sophie-taeuber-arp-problem/blob/601324d454173ce5c0462810a28e3c0ddce0867c/README.md}{CazzoKenny's nine-piece example}, also checked by exact geometry in the archive.
+
+\sub{Evidence standard}
+These are computer-assisted exclusions. The archive includes source, per-start terminal records, reconstruction tests and instructions to rerun the search. The logs alone are insufficient to certify exhaustive execution. No proof assistant or independent end-to-end solver has verified the exclusions.
+
+\page{01\quad / \quad BOUNDARY GEOMETRY}{An acute angle is forced}
+On a board side, every positive-length contact is a whole tile edge. Write A for a $60^\circ$ tile angle and O for $120^\circ$. Let $x,y,z$ count edges of types AA, AO and OO, and let $e$ count acute tile angles at the two board endpoints along this side. At each of the $x+y+z-1$ interior joins at least one adjacent tile angle is acute. Two obtuse angles would exceed $180^\circ$. Thus
+\[
+        2x+y\ \ge\ x+y+z-1+e,\qquad x-z\ \ge\ e-1.
+\]
+A board corner is either split between two acute angles or covered by one obtuse tile angle. Let $u$ count unsplit corners. Summing over the six sides gives $X-Z\ge6-2u$ in totals.
+
+\begin{center}
+\includegraphics[width=.94\linewidth]{search/scores.pdf}
+\end{center}
+\captext{Three possible unsplit corners for area 432. The square is the board corner. The two heavy segments are boundary edges. The score counts orange endpoints, where the tile angle is acute. The tuple under each example is defined on page 3.}
+Let $S$ be the sum of scores over the unsplit corners. Among their $2u$ incident edges, $2u-S$ have type OO. None is counted twice. A full board edge of type OO would require
+\[
+          A=2(48+c)h-c^2-(h-d)^2,\quad
+          1\le h\le96,\quad 1\le c,d\le\min(h,48).
+\]
+Indeed the bottom width is 48, the left clip is $c>0$, the right clip is $h-d<h$ and the three spans are $48+c,h,48+d$. The finite loop in \cl{sides.py} finds no such triple for either area. It follows that $Z\ge2u-S$ and $X\ge6-S$.
+
+An AA edge of width $w$ forces a trapezoid or triangle. Its area is $h(2w-h)$ for $1\le h\le w\le48$. The integer pairs $(w,h)$ are
+\[
+\begin{array}{c|l}
+432&(21,18),\ (24,12),\ (31,8),\ (39,6)\\
+576&(24,24),\ (25,18),\ (26,16),\ (30,12),\ (40,8).
+\end{array}
+\]
+The AA endpoints impose $x\ge0$ and $x+y\le w$ above the edge. Cutting at $y=h$ gives precisely the stated shapes. A proper trapezoid has only one AA edge. Two sides of a triangle meet at $60^\circ$, so they cannot both lie along board sides. Adjacent board sides give $120^\circ$ inside the board and nonadjacent lines are parallel or intersect outside it. Distinctness gives $X\le4$ or $5$ respectively. Hence $S\ge2$ at area 432 and $S\ge1$ at area 576.\fin
+
+\page{02\quad / \quad COMPLETENESS}{What a starting position represents}
+\sub{List all shapes in a wedge}
+Choose unit coordinate vectors at $60^\circ$. The board bounds $x,x+y,y,-x,-x-y,-y$ above by $48$. Move a tile vertex to zero, with an edge on the positive $x$ ray and the tile above it. In these local coordinates every possible convex tile has the form
+\[
+ -a\le x\le w,\quad 0\le y\le h,\quad 0\le x+y\le z=w+h-b .
+\]
+Here $X=w+a$ is the full horizontal span, $w\ge1$, $0\le a\le\min(X-1,h)$ and $0\le b\le\min(X,h)$. The two clips give $A=2Xh-a^2-b^2$. Board containment requires $X,h,z\le96$ and $X+h-a,X+h-b\le144$. The last two are the alternating sums of supports, invariant under translation. Sort the three spans and record the smaller alternating sum. This is a complete shape key. Permuting $x,y,-x-y$ and reversing all signs realizes the required choices. After matching, the support differences have opposite pairs summing to zero and one alternating sum zero, so they describe a translation.
+
+\sub{Rank the corner placements}
+At $(0,-48)$ the local tuple $q=(w,z,h,a)$ fits if $w,a\le48$ and $z,h\le96$. When $a=0$ it occupies one sector. Reflecting a corner reverses the tuple. Use its lexicographically larger representative, putting a single sector on the starting ray. For $a>0$ the score is $[w=z]+[a=h]$ by the two far-end angles. Assign split starts score zero.
+
+The ordinary order sorts by decreasing $[z>w]+[a>0\text{ and }h>a]$. The second order puts score 1 first, then 2, then 0. Both break ties by decreasing $w+a$, then increasing tuple. At area 432 the second order gives 18 score-one and four score-two starts. Pick the minimum rank among \emph{all} corner incidences of a putative tiling. Rotation and reflection realize its canonical start. Check every corner touched by each placed tile, including the first tile, against this minimum. Page 2 guarantees a positive minimum in the second order. Ranks from different orders are never combined.
+
+\sub{Branch without a regularity assumption}
+Every nonempty open remainder has a convex wedge at a listed vertex. Maximize a generic linear functional on its closure. All free sectors at a maximizing vertex lie in an open half-plane of directions, hence each run has one or two sectors. Boundary turns occur at board or tile vertices since edges cannot cross transversely in their interiors. A tile must fill the first sector along the initial ray and have a vertex there. Test every compatible template, requiring $a=0$ for one sector. Check class, board, corner rank and disjoint interiors. Separation is exact by the three edge-normal directions. At depth $k$, area forces coverage. This logic allows T-junctions.
+
+\page{03\quad / \quad COMPUTATIONAL AUDIT}{Checks aimed at false exclusions}
+\sub{How the search keeps track of corners}
+The first implementation revisits all placed vertices at each step. The faster version keeps the six-sector masks at vertices of the exposed boundary. An untouched mask stays unchanged. A tile edge through an old vertex removes the appropriate half-plane of sectors. If the vertex is a corner of the new tile, rebuild its mask from the board and every placed piece. A point in the interior of a newly placed tile cannot remain exposed.
+
+A straight three-sector mask may be discarded. A later edge crossing its line transversely in both relative interiors would overlap the occupied half-plane. A collinear edge either covers the remaining half-plane or leaves it alone. A later tile corner there will cause a fresh computation. These observations explain why the incremental representation retains all necessary wedges.
+
+\sub{Tests and cross-checks}
+\key{Inventories.} A separate enumeration solves for the second clip by an integer square root. It verifies all rank tuples and checks the class key against cyclic edge words including reversals. The ordinary 32-piece runs left 105 starts unresolved. None of their exclusions is needed in the positive-score proof.
+
+\key{Local decisions.} In sampled prefixes across the two orders, the instrumented program reconstructed the free sectors from incident unit-triangle centroids and compared candidate masks to direct interval tests. This covered 10,523 visited states, 114,184 wedges and 28,684,687 template tests. Both the vectorized and scalar builds passed the same checks. These counts describe the sample once.
+
+\key{Positive controls.} Both versions of the accelerated search recovered a side-48 layout given only the shapes of 13 pieces with different areas. Separately, the preceding solver recovered a perfect side-504 tiling from nine shapes. An independent polygon checker verified distinctness and boundary cancellation for these outputs. The first test checks the placement code with the target depth set to 13. Its pieces have unequal areas.
+
+\key{Largest branch.} The ordinary rank 91 starts with $(48,54,6,0)$. It admits 39 second placements. A separate run divided this root according to those choices. Its total of 1,031,377,465 nodes, counting the root once, agrees with the undivided run. The second choice of a side-24 triangle was also split by the third placement, with the same subtree count.
+
+\sub{Replay}
+The archive's \cl{search/audit.py} checks logs against the necessary ranks. The two side-48 searches can be repeated with \cl{search/replay.py}. See REPRODUCING.md for compiler settings, the scalar option and the original side logs. A row marked \cl{limit} is inconclusive. Each of the 181 required side-48 starts has a conclusive row marked \cl{none}.
+
+\page{04\quad / \quad COVERAGE}{From side 39 through side 49}
+\href{https://arxiv.org/abs/2612.12915}{Roldán, \emph{The Sophie Taeuber-Arp Problem}, Observation 8.1}, and the \href{https://github.com/ErikaRoldanRoa/sophie-taeuber-arp-problem/blob/601324d454173ce5c0462810a28e3c0ddce0867c/README.md}{companion repository} report exclusions through 38. The present search covers all positive sides up to 49. Rows below combine the completed runs, including both side-48 traversals. Counts are numbers of candidate common areas.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Side & Proper divisors & Too few classes & Searched & Open\\
+\midrule
+1--38 & 726 & 539 & 187 & 0\\
+39 & 23 & 16 & 7 & 0\\
+40 & 47 & 33 & 14 & 0\\
+41 & 11 & 8 & 3 & 0\\
+42 & 47 & 36 & 11 & 0\\
+43 & 11 & 8 & 3 & 0\\
+44 & 35 & 25 & 10 & 0\\
+45 & 35 & 26 & 9 & 0\\
+46 & 23 & 16 & 7 & 0\\
+47 & 11 & 8 & 3 & 0\\
+48 & 39 & 27 & 12 & 0\\
+49 & 19 & 13 & 6 & 0\\
+\midrule
+Total & 1,027 & 755 & 272 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+\sub{How to check the other cases}
+For side $n$, replace $48,96,144$ on page 3 by $n,2n,3n$. For each common area $A$ set $k=6n^2/A$. The original solver in \cl{search/previous/corners.cpp} uses the same wedge rule and assigns each shape class an identifier. Pick a tile of least identifier among the tiles meeting board corners. Rotate its corner to $(0,-n)$ and reflect it to put the longer incident edge first, or a split tile on the first sector. Only smaller identifiers at board corners can then be discarded. This reduction works without any score lemma.
+
+At side 40, area 320, 30 tiles would have to come from 32 classes. All 138 eligible first placements were distributed over six groups by template index modulo six. Counting the shared empty root once gives 2,314,577,426 visited nodes. A second split repeated seven roots using 460 choices of a second tile. The adjusted counts agreed at 865,084,154. These repeats check the subdivision of work within the same algorithm.
+
+\key{Data and interpretation.} The baseline table in \cl{search/previous} retains the two unresolved entries at 48. The top-level \cl{verify.py} combines it with the completed records for both. See \href{https://github.com/ecological/taeuber-arp-hexagons}{the source repository} for the rerun commands.
+
+\captext{OpenAI Codex was used extensively to develop the argument, write and run the searches and checks, and prepare the text. Independent replication is welcome.}
+\end{document}

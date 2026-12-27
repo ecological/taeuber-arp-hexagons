@@ -1,0 +1,5 @@
+L 3 distinct support sextuples 127 histogram by remaining edges {0: 4032, 4: 3221, 5: 1178, 6: 1856} total 10287
+Two empty clipped cells can have equal area for every central weight. Positive-area qualifier required.
+Incident bound 63175707/9885304832 0.006390870901167573 neighborhood 1200338433/2471326208 0.48570618848873554 area factor 89888/3
+L 3 oriented positive cells with forced values checked 6304
+L 6 oriented positive cells with forced values checked 430110

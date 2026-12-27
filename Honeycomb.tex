@@ -1,0 +1,168 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=.88in,right=.88in,top=.90in,bottom=.86in,headheight=15pt,headsep=19pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,fontspec,microtype,fancyhdr,xcolor,hyperref}
+\setsansfont{Lato}[Scale=0.94]
+\definecolor{ink}{HTML}{142F3C}
+\definecolor{sea}{HTML}{096F72}
+\definecolor{soft}{HTML}{516B76}
+\definecolor{fog}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdfauthor={Randal S. Pope},pdftitle={A two-thirds bound for hexagon defect}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{sea}DISCRETE GEOMETRY\quad / \quad TRIANGULAR LATTICE}
+\fancyhead[R]{\small\sffamily\color{soft}Research note\quad 26 December 2026}
+\fancyfoot[L]{\small\sffamily\color{soft}Lattice hexagons\quad / \quad All-side defect bound}
+\fancyfoot[R]{\small\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\page}[2]{\newpage{\sffamily\bfseries\color{sea}\small #1\par}\vspace{1pt}{\sffamily\bfseries\LARGE\color{ink}#2\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\sffamily\bfseries\large\color{sea}#1\par}\nopagebreak}
+\newcommand{\key}[1]{\textsf{\bfseries\color{sea}#1}}
+\newcommand{\captext}[1]{\par{\small\sffamily\color{soft}#1\par}}
+\newcommand{\bx}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup}
+\newcommand{\ord}{\nu_2}
+\newcommand{\rad}{\mathcal H}
+\newcommand{\ww}{\mathcal W}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\mathbb N}
+\newcommand{\cl}[1]{\texttt{#1}}
+\newcommand{\fin}{\hfill$\square$}
+\raggedbottom
+\begin{document}\color{ink}
+{\sffamily\bfseries\fontsize{24}{27}\selectfont A two-thirds bound for hexagon defect\par}
+{\sffamily\large\color{sea}Weighted honeycombs for the Sophie Taeuber-Arp problem\par}
+\vspace{4pt}
+{\sffamily\bfseries Randal S. Pope \quad \normalfont\sffamily\small \href{https://github.com/ecological/taeuber-arp-hexagons}{ecological/taeuber-arp-hexagons}\par}
+\sub{The problem}
+In \href{https://arxiv.org/abs/2612.12915}{Érika Roldán's problem}, partition a regular hexagon $H_n$ of integer side $n$ on the triangular lattice into at least two pairwise noncongruent convex polyiamonds. Reflections count as congruences. Area counts elementary triangles. The defect $D$ is the difference between the largest area $M$ and the smallest area $A_{\min}$. Its minimum is $S_\triangle(n)$.
+\bx{\key{Theorem.} For every integer $n\ge1$ there is such a partition satisfying
+\[
+  D\le6000\,n^{2/3},\qquad M/A_{\min}\le 12.
+\]
+For $n\ge2$ only quadrilaterals and hexagons are needed. For all sufficiently large $n$ every tile in the construction has area $\Theta(n^{2/3})$, with uniform constants.}
+\begin{center}
+\includegraphics[width=.93\linewidth]{proof/compare.pdf}
+\end{center}
+\captext{Side 231. Left, an unaligned honeycomb clipped by the board, with 79 pieces of areas 20--7,309. Right, a honeycomb aligned with the board, with 43 pieces of areas 1,904--11,848. Orange marks quadrilaterals, lilac pentagons and teal hexagons. The two spacings differ. Alignment controls the smallest areas.}
+\sub{Why this scale?}
+For cell spacing $L$, about $(n/L)^2$ cells compete for shapes. Six supports leave four degrees of freedom after translations. Equating $(n/L)^2$ with $L^4$ suggests $L$ of order $n^{1/3}$. Along the boundary only $O(n/L)$ cells compete. Even two free parameters can suffice there. The proof implements this balance using a power diagram and the asymmetric Lovász local lemma.
+
+Page 6 proves sharpness for the least possible \emph{maximum area}. The unrestricted bounded-defect question remains open.
+
+\page{01\quad / \quad CONSTRUCTION}{An aligned lattice of weighted sites}
+Measure area in elementary triangles. In a basis of two unit vectors at $60^\circ$, write
+\[
+ \|(x,y)\|^2=x^2+xy+y^2,\qquad f=(x,x+y,y,-x,-x-y,-y),
+ \qquad H_n=\{x:f_d(x)\le n\text{ for every }d\}.
+\]
+Indices are cyclic modulo six. A tile is a positive-area convex union of elementary triangles. Shapes are compared up to translations, rotations and reflections. Write $H_s$ for the same region at any real scale $s>0$.
+
+\sub{Choose the spacing to fit the board}
+For $t=n^{1/3}\ge700$ put
+\[
+ m=3\left\lfloor t^2/72\right\rfloor,\quad L=n/m,\quad U=\lfloor L/3\rfloor .
+\]
+Then $24t\le L\le24.5t$ by $t^2/24-3<m\le t^2/24$, and $U\ge7.99t$. Use the lattice of indices $p=(i,j)$ with $3\mid i-j$, and place a site at $Lp$. Call sites in the closed board real, and the others auxiliary. There are exactly $2m$ real boundary sites. Each board side in index coordinates has $m/3$ intervals of this sublattice. Its covolume is three in axial coordinates, so the normalized area of $H_m$ is $m^2$. Pick's theorem gives $N=m^2+m+1$ real sites.
+
+\sub{Make the vertices integral despite the rational spacing}
+Put $B_p=(i^2+ij+j^2)/3\in\mathbb Z$. For a real site choose $u_p$ independently and uniformly in $\{0,\ldots,U-1\}$ and let $g_p=\{LB_p\}+u_p$, using fractional part. Set $g_p=0$ at auxiliary sites. All $g_p$ lie in $[0,L/3)$. Assign points $z$ to minimizers of $\|z-Lp\|^2-3Lg_p$, retaining ties. The six nearest index displacements are
+\[
+ (2,-1),\ (1,1),\ (-1,2),\ (-2,1),\ (-1,-1),\ (1,-2).
+\]
+Against the neighbor $q$ in direction $d$, expansion gives $f_d(z-Lp)\le h_d=L+g_p-g_q$. Since $B_q-B_p=f_d(p)+1$, the corresponding absolute bound for two real sites is
+\[
+            f_d(z)\le\lfloor LB_q\rfloor-\lfloor LB_p\rfloor+u_p-u_q .
+\]
+Thus a rational power diagram has integer real-to-real interfaces. The treatment of auxiliary sites on the next page ensures they add no fractional interfaces.
+
+\page{02\quad / \quad BOUNDARY}{Exactly which cells meet the boundary}
+Before clipping, the six neighbors enclose a cell containing $Lp+H_{2L/3}$ and contained in $Lp+H_{4L/3}$. Successive support intersections satisfy all six bounds since differences of local bounds have magnitude below $L/3$. Edge lengths $h_{d-1}+h_{d+1}-h_d$ exceed $L/3$ by substitution. The next site distance is at least $3L$ since squared distances are $3L^2(a^2+ab+b^2)$ and $a^2+ab+b^2$ cannot be $2$ modulo three. At distance $s\ge3L$ the unweighted advantage is at least $s^2-2s(4L/3)\ge L^2$, exceeding the maximum weight advantage. The six comparisons suffice.
+
+\key{Auxiliary sites.} A site beyond index radius $m+1$ misses the board. Rotate any remaining exterior site to $(m+1,j)$, where $-m-1\le j\le0$. The residue condition gives $-m+1\le j\le-2$. Its real neighbor $(m-1,j+1)$ forces $x\ge n$ in the auxiliary cell. Such sites cover no interior area.
+
+\key{Interior sites.} At most one board line can be within $4L/3$. Two adjacent near lines would require an index equivalent to $(m-1,0)$, impossible modulo three. Opposite lines are too far apart. Two normals two steps apart sum to the intervening one, which would exceed the board bound. At index distance one from a board line, the outward neighbor is auxiliary, and clipping replaces its local bound $L+g_p$ by $L$. All five other neighbors are real since the other board distances are at least two index steps. The two adjacent edge lengths are then at least $L-L/3$ since the other supports differ by at most $L/3$. The shortened support's own edge can only lengthen. Every interior cell is a hexagon.
+
+\key{Noncorner boundary sites.} Rotate to $p=(m,j)$ with $-m+3\le j\le-3$. In coordinates relative to $Lp$, set $a=h_2,b=h_3,c=h_4$. These use real neighbors. The tight support tuple becomes
+\[
+                (0,a,a,b,c,c).
+\]
+Indeed the board imposes $x\le0$, so $x+y\le y\le a$ and $-y\le-x-y\le c$. The auxiliary bounds $h_1=h_5=L+g_p$ dominate $a,c$. The shape is a trapezoid with bases $a+c$ and $a+c-b>0$ and legs $b$.
+
+\key{Corners.} Rotate to $p=(m,0)$. The two board caps are $x,x+y\le0$. The supports become $(0,0,b,b,c,c)$ since $h_2=h_5=L+g_p$ dominate $b=h_3,c=h_4$, giving a parallelogram with adjacent lengths $b,c$. Here directions 3 and 4 have real neighbors. All active edges are now board lines or real-to-real supports. Independent normal pairs have determinant $\pm1$. The cells therefore give a dissection into convex polyiamonds. All real cells have positive area from their inner hexagon.
+
+\page{03\quad / \quad PROBABILITY}{Avoid every congruence simultaneously}
+For each unordered pair of distinct real sites, let $E$ be the event that their clipped cells are congruent. Use as its variables both sites and all their real nearest neighbors. These suffice by the preceding geometry. Graph distance is measured on the full index lattice with its six nearest directions.
+
+\key{Close pairs.} At distance one or two, freeze all variables except $u_p$ at the first site. The entire board is larger than the cell, so it has an interior edge. Increasing $u_p$ strictly increases area by moving the free supports outward while the second cell cannot grow. Equality occurs at most once. The event has probability at most $1/U$.
+
+\key{Distant interior pairs.} The two neighborhoods are disjoint. Expose the first cell. There are at most twelve linear isometries to try, since the image and handedness of one edge direction determine the linear part. Choose two nonparallel target normals including the possible board cap of the second cell. Expose its central variable and the corresponding real neighbor variables, if present. Two tight supports determine the translation. The four remaining supports each force a different independent neighbor variable. This gives $12/U^4$.
+
+\key{Distant boundary pairs.} A trapezoid cannot match a parallelogram here. For trapezoids, the unequal parallel sides specify $a+c$ and their difference $b$. Conditional on the second central variable and one summand, these fix two independent neighbor variables. For parallelograms the unordered pair $\{b,c\}$ gives at most two assignments to the two neighbors. The uniform bound is $2/U^2$. A boundary cell cannot match an interior cell.
+
+\sub{The local lemma}
+Use the indicated upper bounds $b_E$ and join events sharing a variable. Each event is independent of its nonneighbors jointly, since their combined set of variables avoids its own. A site has 18 potential partners within two steps, at most $2m$ boundary partners and at most $N$ interior partners. An interior cell and a boundary cell cannot match. The sum of incident bounds is at most
+\[
+ P=\frac{18}{U}+\frac{4m}{U^2}+\frac{24m^2}{U^4}<0.00584
+\]
+using $N\le2m^2$, $m\le t^2/24$ and $U\ge7.99t$. A dependent event has an endpoint within two steps of one of two sites. There are at most $2(1+6+12)=38$ such sites. For $x_E=2b_E$, the sum of neighboring $x_F$ is at most $76P<1/2$. Since $\prod_i(1-x_i)\ge 1-\sum_i x_i$ for $x_i\in[0,1]$,
+\[
+ \Pr(E)\le x_E\prod_{F\sim E}(1-x_F).
+\]
+The asymmetric Lovász local lemma guarantees a choice with no matches. This argument uses finite independent random variables, including at the boundary.
+
+\page{04\quad / \quad AREAS}{All tile sizes and all side lengths}
+Each real site retains its full inner hexagon of radius $2L/3$, half of that hexagon, or at a board corner a $120^\circ$ sector of it. These are respectively the interior, straight boundary and corner cases. The last sector has a third of the area by symmetry. All cells lie inside radius $4L/3$. Consequently every area $A$ satisfies
+\[
+       \frac89 L^2\le A\le\frac{32}{3}L^2,\qquad
+       \frac{A_{\max}}{A_{\min}}\le12 .
+\]
+The defect is at most $(88/9)L^2\le(52822/9)n^{2/3}<6000\,n^{2/3}$. There are $m^2-m+1$ hexagons, $2m-6$ other trapezoids and six parallelograms, totaling $m^2+m+1=\Theta(n^{4/3})$ pieces.
+
+For $2\le n<700^3$, the cut $x=1$ gives a quadrilateral and a hexagon with areas $3n^2\pm(4n-1)$. Their ratio is at most $19/5$, attained at $n=2$, and $8n-2<5600n^{2/3}$. For $n=1$ group the six elementary sectors into consecutive runs of sizes $1,2,3$. This uses a triangle and proves the remaining numerical bounds.\fin
+
+\sub{Construction and independent checks}
+One can redraw the variables of a bad pair's two neighborhoods. The \href{https://arxiv.org/abs/0903.0544}{Moser--Tardos theorem} gives expected resamplings at most $\sum_E x_E/(1-x_E)=O(N)$, since the incident sums are bounded. Each resampling changes a bounded number of cells. Keeping their canonical integer shape keys in a balanced search tree with a list of duplicated keys gives expected $O(N\log N)$ word operations and $O(N)$ storage with $O(\log n)$-bit words. The demonstration code favors simple full passes over this optimization.
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+Side & $m$ & Pieces & Smallest & Largest & Resampled pairs\\
+\midrule
+231 & 6 & 43 & 1,904 & 11,848 & 1\\
+1,000 & 21 & 463 & 3,432 & 20,259 & 3\\
+4,096 & 60 & 3,661 & 5,720 & 44,507 & 39\\
+10,000 & 108 & 11,773 & 11,088 & 83,287 & 135\\
+32,768 & 237 & 56,407 & 23,100 & 190,036 & 494\\
+\bottomrule
+\end{tabular}
+\end{center}
+\captext{These demonstrations choose $m$ empirically, outside the sufficient asymptotic regime. An independent checker rebuilt each polygon from its support intervals, compared cyclic length words under reflections and rotations, and certified coverage by oriented boundary cancellation. The five boards contain 72,347 pieces.}
+\page{05\quad / \quad SHAPE COUNTS}{Sharpness for the maximum area}
+\sub{An area window}
+For a convex piece record its lengths in all six lattice directions, inserting zero for a missing direction. Closure makes opposite differences alternate. After shifting cyclically the list has the form $a,b+z,c,a+z,b,c+z$. Here $a,b,c,z$ are nonnegative integers. Taking determinants gives
+\[
+ A=z^2+2z(a+b+c)+2(ab+ac+bc)
+   =(a+b+c+z)^2-a^2-b^2-c^2.
+\]
+This is the classical parametrization in \href{https://oeis.org/A096004}{OEIS A096004}, with $p=a+b+c+z$. See also \href{https://oeis.org/A096004/a096004.pdf}{the lattice-polygon enumeration} and \href{https://github.com/cazzokenny/Sophie-Taeuber-Arp-Problem/tree/952d5c197c56f110d399c18fba54216a2f2ef821/research/papers}{CazzoKenny's Studies 32--33}.
+
+Sort $a\le b\le c$, allowing a factor six for assignment. For $0<A\le M$ we have $b,z\le\sqrt M$ and $b+z\ge1$. Each increment of $c$ adds $2(a+b+z)$. The number of shapes in an interval of length $D$ in $(0,M]$ is thus at most
+\[
+ 6\sum_{\substack{0\le b,z\le\sqrt M\\b+z\ge1}}
+ (b+1)\left(1+\frac{D}{2(b+z)}\right)\ll M^{3/2}+DM .
+\]
+The stronger asymptotic proposed in \href{https://github.com/FlareZ123/sniper/blob/4c41c615ce22cb875510119f7ecf2d21502b93d0/problems/sophie-taeuber-arp-perfect-partitions/im-results/exact-shape-asymptotic-agent113.md}{Agent 113, Theorem A}, if used, implies $O(MD+M\log(2M))$ by summing the bound $O(M\sum_{d\mid A}1/d)$ and counting at most $D/d+1$ multiples per divisor. The proof here needs only the elementary estimate.
+
+\sub{What the construction adds to the count}
+Apply the estimate to the range between the extreme areas. Taking $D=M$ first gives $O(M^2)$ shapes. For $k$ tiles, $6n^2\le kM\ll M^3$. Thus $M\gg n^{2/3}$. At least half the areas are at most $12n^2/k$, giving $k\ll n^{4/3}$. The construction on pages 2--5 attains both orders. If $M=O(n^{2/3})$, then $k\gg n^{4/3}$ and the window estimate forces $D\gg n^{2/3}$. Indeed $k=O(M^{3/2}+DM)$, with $M^{3/2}=O(n)$, which proves the assertion.
+
+
+\sub{Relation to earlier work}
+\href{https://arxiv.org/abs/2612.12915}{Roldán, \emph{The Sophie Taeuber-Arp Problem}, §10}, separates bounded defect from sublinear defect. Her \href{https://github.com/ErikaRoldanRoa/sophie-taeuber-arp-problem/blob/601324d454173ce5c0462810a28e3c0ddce0867c/README.md}{companion record} lists bounds of order $n^{5/6}$ by \href{https://github.com/FlareZ123/sniper/blob/5bafcde80e75e08e703a2fb8503876fe75b95f76/problems/sophie-taeuber-arp-perfect-partitions/im-results/agent11-sublinear-q103.md}{Agent 11}, \href{https://zenodo.org/records/25121305}{Zixuan He} and \href{https://github.com/Destopirow/open-math-notes/blob/645fa310c1dff8e8fd18d9f263bb2cc53407eabc/taeuber-arp-sublinear-defect/PROOF.md}{Destopirow}. See also \href{https://github.com/FlareZ123/sniper/blob/a27161d815fdac008b013ac69f77a928d2bd96a3/problems/sophie-taeuber-arp-perfect-partitions/im-results/sublinear-defect-agent15.md}{Agent 15}. The theorem improves this exponent for prescribed sides. The comparison concerns the growth rate as $n$ tends to infinity.
+
+\href{https://doi.org/10.1137/0216006}{Aurenhammer's power diagrams} supply the geometry. In this problem \href{https://github.com/FlareZ123/sniper/blob/76caef12bfcae5e39f1eda62f2e590a5754faa39/problems/sophie-taeuber-arp-perfect-partitions/im-results/boundary-run-reciprocal-agent24.md}{Agent 24, Theorem 3 and §5} already uses clipped affine envelopes with triangular-lattice gradients. Here the fractional correction of the weights makes rational spacing possible. The estimates on boundary and interior collisions then give the existence result. The algorithm uses \href{https://arxiv.org/abs/0903.0544}{Moser and Tardos}.
+
+\captext{Research note for independent review. OpenAI Codex was used extensively to develop the construction, argument, implementation and checks, and to prepare the text.}
+\end{document}

@@ -1,0 +1,6 @@
+PASS ../proof/control.csv side 48 tiles 13 areas 416 1975 defect 1559
+Templates supplied 90
+score terminal rank 0 5874 yes 0.002043 173 5 19 19 18 18 0 0
+PASS score_recovered.csv side 48 tiles 13 areas 416 1975 defect 1559
+v2 terminal rank 45 16354 yes 0.005004 233 5 19 19 18 18 0 0
+PASS v2_recovered.csv side 48 tiles 13 areas 416 1975 defect 1559

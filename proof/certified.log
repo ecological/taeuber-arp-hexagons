@@ -1,0 +1,5 @@
+PASS examples/1000.csv side 1000 tiles 463 areas 3432 20259 defect 16827
+PASS examples/10000.csv side 10000 tiles 11773 areas 11088 83287 defect 72199
+PASS examples/231.csv side 231 tiles 43 areas 1904 11848 defect 9944
+PASS examples/32768.csv side 32768 tiles 56407 areas 23100 190036 defect 166936
+PASS examples/4096.csv side 4096 tiles 3661 areas 5720 44507 defect 38787

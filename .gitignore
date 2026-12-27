@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+*_portable
+*_simd_check
+*_portable_check
+*.aux
+*.out
+*-rerun.log

@@ -1,0 +1,7 @@
+432 templates, classes, starts, score 1, score 2: (216, 35, 121, 18, 4)
+576 templates, classes, starts, score 1, score 2: (287, 42, 159, 23, 5)
+ordinary576.csv conclusive runs {'stage2': 24, 'deep': 110, 'stage1': 25} nodes 12115287821 unresolved 0
+    open ranks []
+ordinary432.csv conclusive runs {'stage1': 13, 'stage2': 3} nodes 51582849 unresolved 105
+positive432.csv conclusive runs {'positive2': 4, 'positive1': 4, 'positive3': 14} nodes 2493138399 unresolved 0
+    open ranks []

@@ -1,0 +1,15 @@
+8 1 384 1 1 1 classes 0 0
+8 2 192 1 2 1 classes 0 0
+8 3 128 1 4 2 classes 0 0
+8 4 96 2 5 3 classes 0 0
+8 6 64 2 5 2 classes 0 0
+8 8 48 3 10 5 classes 0 0
+8 12 32 3 12 6 classes 0 0
+8 16 24 5 16 7 classes 0 0
+8 24 16 6 21 10 classes 0 0
+8 32 12 6 27 9 classes 0 0
+8 48 8 8 30 12 none 147 0.00011
+8 64 6 8 37 7 none 55 2.7e-05
+8 96 4 10 47 14 none 59 2.8e-05
+8 128 3 9 63 9 none 27 1.2e-05
+8 192 2 7 31 2 none 13 6e-06
