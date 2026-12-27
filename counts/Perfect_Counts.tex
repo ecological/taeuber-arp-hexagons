@@ -1,0 +1,434 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=.88in,right=.88in,top=.90in,bottom=.86in,headheight=15pt,headsep=19pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,fontspec,microtype,fancyhdr,xcolor,hyperref}
+\setsansfont{Lato}[Scale=0.94]
+\definecolor{ink}{HTML}{142F3C}
+\definecolor{sea}{HTML}{096F72}
+\definecolor{soft}{HTML}{516B76}
+\definecolor{fog}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Perfect hexagons at every count from 73 onward}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{sea}DISCRETE GEOMETRY\quad / \quad PERFECT PARTITIONS}
+\fancyhead[R]{\small\sffamily\color{soft}Randal S. Pope\quad /\quad 26 December 2026}
+\fancyfoot[L]{\small\sffamily\color{soft}Lattice hexagons\quad / \quad Counts and exceptional tiles}
+\fancyfoot[R]{\small\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\page}[2]{\newpage{\sffamily\bfseries\color{sea}\small #1\par}\vspace{1pt}{\sffamily\bfseries\LARGE\color{ink}#2\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\sffamily\bfseries\large\color{sea}#1\par}\nopagebreak}
+\newcommand{\key}[1]{\textsf{\bfseries\color{sea}#1}}
+\newcommand{\captext}[1]{\par{\small\sffamily\color{soft}#1\par}}
+\newcommand{\bx}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup}
+\newcommand{\ord}{\nu_2}
+\newcommand{\rad}{\mathcal H}
+\newcommand{\ww}{\mathcal W}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\mathbb N}
+\newcommand{\cl}[1]{\texttt{#1}}
+\newcommand{\fin}{\hfill$\square$}
+\raggedbottom
+\begin{document}\color{ink}
+{\sffamily\bfseries\fontsize{26}{30}\selectfont Perfect hexagons at every count\\from 73 onward\par}
+\vspace{4pt}
+An equal-area dissection is \emph{perfect} if every piece is convex and no two pieces are congruent, even under reflection. We use the triangular grid, require every piece to be a union of elementary triangles and allow the outer side length to depend on the count. Call a tile \emph{exceptional} if it is not a parallelogram.
+
+\bx{\key{Theorem 1.}\enspace Every integer $n\ge73$ occurs as the number of pieces of a perfect regular hexagon. For every such $n$ except possibly 75, all but at most two pieces can be parallelograms. Any exceptions in this construction are pentagons. The certificate for 75 has four pentagons.}
+
+\sub{How many exceptions are unavoidable?}
+Let $e(n)$ be the smallest possible number of exceptional tiles at that count. The combination of a boundary constraint and three constructions gives a sharper result.
+
+\key{Theorem 2.}\enspace For every integer $n\ge677$,
+\[
+ e(n)=\begin{cases}
+ 0 & 3\mid n,\\
+ 1 & 3\nmid n\text{ and } n\text{ is a square},\\
+ 2 & 3\nmid n\text{ and } n\text{ is not a square}.
+ \end{cases}
+\]
+The first line holds for multiples of three from 153, by [4]. The third holds from 73. The second holds at $n=k^2$ for $k\ge28$ with $3\nmid k$. For example, $1443,1444,1445$ each permit exactly 1443 parallelograms and respectively zero, one and two other tiles.
+
+\vspace{2pt}
+\includegraphics[width=\linewidth]{gallery.pdf}
+\captext{The outer drawings are exact boards. The middle drawing shows the twelve regions before refinement, with the only exceptional tile in orange. Its side ratio is illustrative.}
+
+\sub{What the construction adds}
+Study 07 [2] covers counts coprime to six from 73. The all-parallelogram result [4] covers the large multiples of three. The missing infinite cases are even counts not divisible by three. We fill them by clipping two corners and choosing which edge of the third parallelogram to use as its height. A separate ring construction handles square counts.
+
+\key{Theorem 3.}\enspace For every rational centrally symmetric convex polygon, the counts attainable perfectly with parallelograms alone are eventually exactly the multiples of a computable integer $D$. Section 8 gives its formula and explains the shape restriction.
+
+\page{01\quad / \quad THE REGULAR HEXAGON}{A reduction to three parallelograms}
+Take unit coordinate vectors meeting at $60^\circ$, put $z=x+y$ and use determinant area. Then $\rad=\{\max(|x|,|y|,|z|)\le1\}$ has area 3. Rational vertices suffice because one dilation clears all denominators. Write $P(w,h,d)$ for the rectangle $[0,w]\times[0,h]$ cut by $X+Y\le w+h-d$, where $0\le d<\min(w,h)$. In the lattice metric this is a parallelogram or a pentagon, with area $wh-d^2/2$.
+
+\sub{The two nonzero residues}
+For $n=3m+r$, $m\ge51$, $r\in\{1,2\}$, set
+\[
+ A=3/n,\quad c=r/n,\quad W=1-c=mA,\quad S=1+c,\quad
+ \delta=c^2/2,\quad t=(A+\delta)/S,\quad B=S-t.
+\]
+Use the four regions of Study 07 [2]. A region's weight is its area divided by $A$.
+\begin{center}
+\begin{tabular}{@{}cllc@{}}
+\toprule
+ & Local shape & Image $(x,y)$ & Weight\\
+\midrule
+$U$ & $P(1,W,0)$ & $(X+Y+c-1,1-X)$ & $m$\\
+$V$ & $P(1,W,0)$ & $(Y+c,X-1)$ & $m$\\
+$C$ & $P(S,t,c)$ & $(c-X,X+Y-t)$ & $1$\\
+$E$ & $P(S,B,c)$ & $(X-1,B-X-Y)$ & $m+r-1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are isometries. In $\rad$, $U$ has $y\ge0,z\ge c$ and $V$ has $y\le0,x\ge c$. The rest has $x,z\le c$ and splits at $z=c-t$, with $C$ above. The table follows by substitution.
+
+Put $K=m+r-2$ and $D=KA/B$. Cut $E$ at $X=D$. Its left part is a full $D$ by $B$ parallelogram of weight $K$. Its right part is a pentagon of weight one since $S-D=(A+\delta)/B$. Indeed $c<t<A$ and $1-A<B<1$. Also $c<S-D<A+c$ since $c>\delta+A^2+cA$ for $c\in\{A/3,2A/3\}$ and $m\ge51$. Thus
+\[
+ 1-1/m<1-A< B,D <1.
+\]
+The pentagon $C$ has an edge of length $S>1$. All edges of the other pentagon are shorter than one. The two shapes are distinct.
+
+\sub{Choosing the height}
+Let $\ord$ denote the exponent of two in a nonzero rational, numerator minus denominator. Use height 1 in $U,V$. Use $H=B$ if $\ord(B)>0$ and $H=D$ otherwise. This always gives $\ord(H)>0$. In fact, writing $J=(n+r)^2-3n-r^2/2$ gives
+\[
+ B=J/[n(n+r)],\qquad D=3K(n+r)/J.
+\]
+For $r=1$, $2J=2n^2-2n+1$ is odd, so $D$ works. For $r=2$, $J=n^2+n+2$. Odd $n$ gives even numerator for $B$ and odd denominator. If $4\mid n$, then $\ord(J)=1$ and $\ord(D)>0$. If $n\equiv2\bmod4$, then $\ord(BD)=\ord((n-2)/n)>0$. In all cases $\ord(H)\le1+2\log_2(n+2)$ by bounding the unreduced numerators.
+
+For $r=0$ use the same maps with $c=t=0$, omit $C$, and use three unit parallelograms with $K=m$, $H=1$. This is the familiar three-rhombus dissection [3,4].
+
+\page{02\quad / \quad CONSTRUCTION AND FINITE PROOF}{Column sizes and the finite range}
+Use the verified 24-rectangle unit square [5] as $T_{24}$. For $j>24$, transpose $T_{j-1}$, compress horizontally by $F(j)=(j-1)/j$, and append a right strip of width $1/j$, as in [4]. Every rectangle of $T_j$ has area $1/j$. The width list $\ww_j$ satisfies
+\[
+ \ww_1=\{1\},\qquad \ww_j=\{1/j,F(j)\}\uplus F(j)\ww_{j-2}\quad(j\ge26).
+\]
+Here $T_1$ is a single tile. To fill a box of height $h$ and weight $q$, partition $q$ into column labels $j$. Give each column width $jA/h$ and insert a transposed copy of $T_j$ stretched to fit. Each resulting parallelogram has sides $x=h w$, $A/x$, $w\in\ww_j$. Thus two tiles match precisely when $x=y$ or $xy=A$.
+
+\sub{Schedules for $m\ge117$}
+Each table entry lists the initial labels in one box. Append one more label to each list to bring its sum to $m,m,K$ respectively. Always use heights $1,1,H$.
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$r$ & $m$ & $U$ & $V$ & Third box\\
+\midrule
+0 & even & 31 & 29 & 27\\
+0 & odd & 29,39 & 31,35 & 27,37\\
+1 & even & 29 & 27 & 27,1\\
+2 & even & 29 & 27 & 29\\
+1 & odd & 27,35 & 29,31 & 29,31,1\\
+2 & odd & 27,35 & 29,31 & 27,35\\
+\bottomrule
+\end{tabular}
+\end{center}
+Before appending, increase all initial labels other than 1 by 20 in the following cases. For $r=0$, use the changes in [4] at $m=412,414,449,451$ and odd $781\le m\le1521$. For $r=1,2$, change only $m=412,445$.
+
+For $51\le m\le116$ and $r\ne0$, use $(m),(24,m-24),(K)$. For $r=0$ use $(m),(a,m-a),(b,m-b)$ as in [4]. The default is $(a,b)=(24,25)$. Use $(25,26)$ at $54,63,112$, $(24,27)$ at 60 and $(24,26)$ at $55,56,64,66,70,72,75,80,84,88,90,96,100,105$.
+
+\sub{What the finite proof checks}
+For $153\le n\le8999$ compute each $x+A/x$ modulo $2^{61}-1$ by the recurrence, checking invertibility at every division. Equal rational sums would have the same residue. The program \cl{prove.py} finds $2m+K$ distinct values in every case, covering 40,472,076 parallelograms. A second run uses $2^{127}-1$. One successful modulus suffices.
+
+For $73\le n\le152$, \cl{interval\_boards.py} supplies exact vertices using [2]. For multiples of three use $n=3m+3$ and give $C$ weight two by replacing $A$ with $2A$ in the numerator of $t$ only. At 75 use the separate four-clip example of Study 03. The integer checker verifies all 80 boards directly, including disjoint interiors, total area, shape counts and distinct multisets of vertex distances. The finite argument requires no assumption about how these boards were found.
+\par\key{Example.}\enspace At $n=154$, $m=51$, $r=1$, the column lists are $(51),(24,27),(50)$. They supply 152 parallelograms. The remaining two tiles have five sides each.
+
+\page{03\quad / \quad PROOF OF THEOREM 1}{Why collisions stop for $m\ge3000$}
+No shifts occur in this range. The final labels are $t,t+2,t+4$ if $r=0$ and $t,t+2,t$ otherwise, with $m-68\le t\le m-29$. Here $t$ denotes a label, independent of the geometric cut. All labels are odd. Use $x$ for the designated height of a tile, as in Section 2.
+
+\sub{Spacing and powers of two}
+For $s=25+2k$, $k\ge1$, put $P_0=1$, $P_i=\prod_{j=0}^{i-1}F(s-2j)$. The recurrence divides $\ww_s$ into three groups, in increasing group order,
+\[
+ L_i=P_i/(s-2i)\ (0\le i<k),\qquad
+ P_k\ww_{25},\qquad R_i=P_i\ (1\le i\le k).
+\]
+The $L_i$ increase, with $L_i/L_{i+1}=F(s-2i-1)$, ending at $P_k/26$. The $R_i$ decrease to $P_k$. Direct seed checks give distinct core entries in $[1/25,21/25]$ with largest smaller-to-larger ratio $384/385$ and nonnegative orders. Thus the extremes of $\ww_s$ are $1/s,F(s)$, and the largest such ratio is at most $\max(F(s),384/385)$. At depth $i$ every entry has order at least $i$ (core depth $k$). Only $1/s$ has order zero.
+
+All heights have nonnegative order. A product $xy=A$ is impossible for even $n$. For odd $n$ it requires two unscaled reciprocals $1/a,1/b$, hence $n=3ab$. For $r=0$ this too fails since two initial labels have product at most $39^2<m$, while a final label makes the product at least $27(m-68)>m$.
+
+\sub{Initial labels}
+The six lists with labels $27,29,31,35,37,39$ together have distinct entries in $[1/39,38/39]$ of order at most 21. In the first four lists together the largest smaller-to-larger ratio is $1088/1089$ by exact calculation. Since $1-1/m<H<1$ when $r\ne0$, scaling the columns in the third box creates no collision among initial labels. The singleton $H$ exceeds every other height because $H>F(t+4)$.
+
+For a nonsingleton initial label, an equality with a final label $s$ would force depth
+\[
+ i\le21+\ord(H)\le22+2\log_2(3m+4)\le(m-68)/50\le t/50,
+\]
+where the penultimate inequality holds at 3000 and the right side grows faster. The core is deeper. Then $L_i\le1/(s-2i)<(1-1/m)/39$ and $R_i\ge1-i/(s-2i)\ge47/48$, still above $38/39$ after scaling.
+
+\sub{Final labels}
+Comparing $t$ and $t+2$, both new extremes lie outside $\ww_t$ and $H\ww_t$ since $H>F(t+2)$. The remaining copies of $\ww_t$ have distinct scales $1,F(t+2)$ and, when used, $H$. All pairwise smaller-to-larger ratios exceed $F(t)$. The same reasoning works at $t+2,t+4$ for $r=0$.
+
+For $t,t+4$ the two new low entries lie below $1/t$ and the top exceeds $F(t)$. The rest is $p(\ww_t\cup\{1\})$ with $p=F(t+4)F(t+2)>384/385$. Spacing excludes crossing groups or matching in the core. A scaled $L_i$ could only hit an earlier index of strictly lower order, whereas $\ord(p)>0$. For $pR_i=R_j$ include $R_0=1$. Then $j>i$, and two or more successive factors give a product below $p$. One factor $F(z)=p$ requires $z=x(x-2)/(2x-3)$ for $x=t+4$, impossible since $4x(x-2)=(2x-3)(2x-1)-3$. \fin
+
+\page{04\quad / \quad A REFINEMENT LEMMA}{Filling many boxes without repeating a shape}
+\bx{\key{Simultaneous refinement.}\enspace Fix any finite family of rational lattice parallelotopes of dimension $d\ge2$ with volumes $a_i v$, $a_i$ positive integers. For every sufficiently large $N$, each can be cut into $a_iN$ smaller parallelotopes of volume $v/N$. No two pieces anywhere in the family are congruent. All vertices are rational in the given lattice.}
+A parallelotope here is a nonsingular affine image of a cube. The case of repeated congruent parents matters here. A dissection of one parent alone would allow the same shapes to recur in the next parent.
+
+\sub{The normalized width of a piece}
+In each parent choose two edge lengths $L_i,h_i$ and identify their fractional coordinates with the unit square. A column of weight $m$ has fractional width $m/n_i$, with $n_i=a_iN$. Each piece consumes fractional area $1/n_i$. Write $W$ for $n_i$ times its fractional width. Its varying physical edge lengths after extension along the other axes are
+\[
+             D_i W/N,\qquad h_i/W,\qquad D_i=L_i/a_i .
+\]
+The other $d-2$ edges are unchanged. Put $G(t)=t!!/(t-1)!!$, $G(0)=1$. Then $G(t)G(t-1)=t$ and $G(t)/G(t-2)=t/(t-1)$.
+
+At weight $j=m,m-2,\ldots$, take a full-width horizontal strip, then a full-height vertical strip, each of weight one. Stop immediately on reaching $b=24$ and fit the seed there. Just before the horizontal cut, the normalized remaining width and fractional height are $jG(m)/G(j)$ and $G(j)/G(m)$, by induction. Thus the three types of $W$ are
+\[
+ X=G(m)G(j-1),\qquad Y=G(m)/G(j-2),\qquad Z=G(m)Cw ,
+\]
+where $w$ is a width in the oriented seed (transpose for even $m$). Here $C=G(b-1)$ for even $m$ and $G(b)$ for odd $m$.
+
+All $W$ within a column are distinct. Indeed the seed has distinct widths $1/b<w<1$. For even $m$, the lowest horizontal coefficient $X/G(m)$ is $G(b+1)>C$ and the highest vertical one is $1/G(b)=C/b$ when present. For odd $m$ these bounds are $C$ and $C/(b+1)$. The two strip sequences are separately strict by the two-step identity. All widths satisfy $1<W\le m$.
+
+\sub{Two estimates used below}
+For $V(t)=\ord(t!)=t+O(\log(t+2))$, summing the floors of $t/2^i$ gives
+\[
+ \ord(G(t))=\begin{cases} V(t)&t\text{ even},\\-V(t-1)&t\text{ odd}.\end{cases}
+\]
+Also $G(t)\asymp\sqrt{t}$, with a precise estimate on each parity. Indeed set $J(t)=G(t)^2/(t+1/2)$. Direct division gives
+\[
+ \frac{J(t+2)}{J(t)}=1-\frac{1}{2(t+1)^2(t+5/2)}.
+\]
+The tail of the product converges to a positive limit with relative error $O(t^{-2})$. Thus $X,Z$ diverge uniformly with $m$. No fixed $Y$ persists either. Its valuation changes by at least one per two-step factor in a single direction, so a fixed value forces $m-j=O(1)$, whence $Y>1$ tends to one.
+
+\page{05\quad / \quad RATIO SEPARATION}{Comparing nearby even columns}
+\key{Claim.}\enspace For distinct even $m,m'=M+O(1)$, the ratio of a width from one column to a width from the other avoids every prescribed finite set of positive constants for all sufficiently large $M$.
+
+Suppose otherwise. Pass to a subsequence with fixed rational ratio $q=W/W'$, fixed width types and $m>m'$. The column factor $G(m)/G(m')$ is greater than one and tends to one. If both remaining coefficients are bounded above and away from zero, they lie in a finite set. Their ratio would have to equal its limit $q$ eventually, a contradiction. Passing to a further subsequence thus leaves two horizontal or two vertical widths, with both indices tending to infinity.
+
+\sub{Equal widths}
+If $q=1$, matching horizontal widths requires $j<j'$, whereas $\ord(X)=V(m)-V(j-2)$ would then exceed $\ord(X')$. For a vertical match let $t=j-2$, $t'=j'-2$. We need $t>t'$ and
+\[
+ R(m,d)=R(t,e),\quad R(u,h)=\prod_{s=0}^{h-1}\frac{u-2s}{u-2s-1},\quad
+ d=(m-m')/2,\quad e=(t-t')/2 .
+\]
+Since $t<m$ and the factors decrease with their arguments, $e<d$. Fix the bounded $d$ on a subsequence. On the left the reduced numerator is at least
+\[
+ (m-2d+2)^d\bigg/\prod_{s,l=0}^{d-1}|2l-2s+1|.
+\]
+Indeed each pairwise gcd divides the indicated nonzero difference, and the gcd of products divides the product of the pairwise gcds. This grows faster than $m^{d-1}$, which bounds the right numerator.
+
+\sub{Other fixed ratios}
+If $q\ne1$, write the coefficient equation as $G(t)/G(t')=u(1+O(1/M))$ with $u=q$ or $1/q$ and $t,t'$ of the same parity. The exact right side is $u$ times $G(m)/G(m')$ or its reciprocal. Its order is $O(\log M)$ because the number of factors is bounded. Thus $|t-t'|=O(\log M)$ by the valuation estimate. As $t/t'\to u^2\ne1$, both indices are comparable and $O(\log M)$. The estimate for $J$ yields
+\[
+ (2t+1)/(2t'+1)=u^2+O(t^{-2}+M^{-1}).
+\]
+A nonzero difference from $u^2$ is at least $1/(\operatorname{den}(u^2)(2t'+1))$. Hence equality must hold eventually. This would give $J(t)/J(t')=1+O(1/M)$, impossible because even one step between distinct indices changes $J$ by a relative amount at least a constant times $(\log M)^{-3}$. This proves the claim.
+
+\sub{Product comparisons}
+In a large even column the strip orders $V(m)-V(j-2)$ are positive and at least $(m-j+2)/2$. Seed orders are $m+O(\log m)$. Thus a width of order $O(\log M)$ comes from a strip with $m-j=O(\log M)$. At these depths $X/M\to1$ and $Y\to1$, directly from the short products.
+
+\page{06\quad / \quad ASSEMBLY AND NECESSITY}{Making all comparisons at once}
+Let $\mathcal B$ be the finite set of unchanged extrusion edge lengths, empty when $d=2$. For each parent choose in advance a reserve column of a fixed odd weight. Pick these successively so that all $D_iW$ are distinct across the reserves, as are all $h_i/W$, and the latter avoid $\mathcal B$. At each step there are finitely many forbidden widths, which disappear by Section 4. Use the reserve only when $a_i N$ is odd. Let $R$ bound its possible widths over all parents.
+
+Choose a fixed integer $K\ge2$ so large that $Kh_l/D_i>R+1$ for all $i,l$ and $Kb'/D_i>1$ for every $b'\in\mathcal B$. In each parent use $Ka_i$ additional columns with distinct even weights $m=M+O(1)$, $M=N/K$, all different across the family.
+
+These weights can sum to the required remainder. Start each at the even floor of $M$. The correction needed in each parent is even and bounded. In units of two choose all but two corrections avoiding previously used values. For the last two choose a pair with the required sum avoiding all prior values and each other. There are finitely many slots and possible correction totals, so the offsets can be uniformly bounded.
+
+\sub{Why this proves the lemma}
+The lengths of the first kind $D_iW/N$ are all distinct by Sections 4 and 5 applied to ratios $D_l/D_i$. The same holds for $h_i/W$. Both avoid $\mathcal B$ by the choices above, the disappearance of fixed widths and $W\le M+O(1)$. A cross equality requires
+\[
+                        WW'=Nh_l/D_i .
+\]
+The right side must be rational and then has order $O(\log M)$. Even-column orders are positive and reserve orders bounded. By Section 5 a product divided by $M$ with a finite positive limit must tend to 1 or a reserve width along a subsequence of fixed types. The required limit $Kh_l/D_i$ exceeds both. Thus each tile has lengths that no other tile has. Congruence preserves edge lengths, and all cuts were rational fractions of edges. \fin
+
+\sub{Why a lone exception must be a regular hexagon}
+For the regular board of Section 1, use the boundary argument of Study 19 [2]. In each direction sum oriented edge lengths over the tiles. Internal seams cancel, even when subdivided. The board and the parallelograms each contribute zero. A lone exception must therefore have equal opposite sides, so is a centrally symmetric hexagon with lengths $a,b,c,a,b,c>0$.
+
+Repeat the cancellation for each coordinate $x,y,z$, weighting supporting edges by their level and taking upper minus lower. The board contributes 2. Each parallelogram contributes $A=3/n$ for two coordinates and zero for the other. Thus without exceptions $2/A$ is integral and $3\mid n$. The exceptional hexagon has area $ab+bc+ca=A$ by splitting it into three parallelograms. Its three moments are $a(b+c)=A-bc$ and the cyclic variants. Consequently $ab/A,bc/A,ca/A$ are all congruent to $-2n/3$ modulo one. They lie in $(0,1)$ and sum to one, hence equal $1/3$. This forces $n\equiv1\bmod3$ and $a=b=c=1/\sqrt n$. Rationality forces $n$ to be a square.
+
+\page{07\quad / \quad SQUARE COUNTS}{A ring of twelve parallelograms}
+For $n=k^2$ with $3\nmid k$ scale the outer side to $k$. Our target area is 3. Except for a shift at $k=29$ explained below, place a regular unit hexagon at the center. Choose
+\[
+ (a,b)=\begin{cases}
+ ((k-1)/2,(k-1)/2)&k\text{ odd},\\
+ ((k-4)/2,(k+2)/2)&k\text{ even}.
+ \end{cases}
+\]
+For $k\ge28$ both are positive, $a+b+1=k$ and $a\equiv b\pmod3$. They are both 0 modulo 3 for $k\equiv1$, and both 2 for $k\equiv2$. This makes all four products $x(y+1)$ with $x,y\in\{a,b\}$ multiples of 3.
+
+\begin{center}\includegraphics[width=.87\linewidth]{geometry.pdf}\end{center}
+\captext{The ring at $k=10$, $a=3$, $b=6$. Each color occurs in three orientations. At right is the view in a single pair of cube coordinates, with the projected central square in orange.}
+
+\sub{An exact tiling proof}
+Take vectors $u_0=(1,0),u_1=(-1,1),u_2=(0,-1)$ in the lattice basis. They sum to zero. The map $(s_0,s_1,s_2)\mapsto\sum s_i u_i$ takes $[0,k]^3$ onto $k\rad$ along the body diagonal. Subdivide each axis into intervals of lengths $a,1,b$, indexed from 0. For each cell of the first two axes, fill the lowest number of third-axis intervals given by the matrix
+\[
+ (h_{ij})_{0\le i,j\le2}=
+ \begin{pmatrix}3&2&2\\3&1&0\\1&1&0\end{pmatrix}.
+\]
+The filled set of cells is downward closed and cyclically symmetric, as the table verifies. Take the stepped surface between filled and empty cells, treating negative indices as filled and indices past the cube as empty on the respective boundary faces. A generic line parallel to $(1,1,1)$ crosses this surface exactly once, possibly at entry or exit. Its projection therefore tiles the hexagon. Closure supplies all edges.
+
+In each cyclic pair of coordinates the four rectangular blocks A--D in the picture have constant omitted levels $k,a+1,0,a$ respectively. Merge the coplanar faces within each block. Their side pairs are $(a+1,a),(a,b+1),(b+1,b),(b,a+1)$. The three remaining middle squares are the lower faces of $[a,a+1]^3$, projecting together to the central unit hexagon. The twelve surrounding weights sum to $(a+b)(a+b+2)=k^2-1$. This proves the ring geometry.
+\par For example, at $k=38$ take $a=17$, $b=20$. A, B, C and D then have weights $102,119,140,120$. Three copies of each plus one central hexagon give $3(102+119+140+120)+1=1444$.
+
+\page{07\quad / \quad SQUARE COUNTS, CONTINUED}{An explicit threshold for one exception}
+\bx{\key{Claim.}\enspace For every $k\ge28$ with $3\nmid k$, we can refine the ring into $k^2-1$ pairwise noncongruent parallelograms of determinant area 3. The remaining tile is a regular unit hexagon. At $k=29$ we shift its position as described below.}
+
+\sub{The finite range $28\le k<1100$}
+At $k=29$ use the same cube matrix, with axis intervals $(a_i,1,b_i)$ and $a_i+b_i=28$. Take $(a_0,a_1,a_2)=(11,14,14)$. The surface proof is unchanged. For a cyclic pair $i,j$ the four blocks now have sizes
+\[
+(a_i+1,a_j),\quad(a_i,b_j+1),\quad(b_i+1,b_j),\quad(b_i,a_j+1).
+\]
+The middle squares project to a unit hexagon centered at $\sum_i a_i u_i=(-3,0)$. The three groups of four weights are $(56,55,84,85)$, $(70,70,70,70)$ and $(55,84,85,56)$. This replaces twelve equal parents with five different sizes and leaves the target area unchanged.
+
+The program \cl{effective.py} uses explicit rows at 28 and 29, a short search for column labels up to 195 and the rule below from 196. It checks every height against its parent and every row sum against the required weight. For every parallelogram it computes $x+3/x$ modulo $2^{61}-1$ using Section 4, checking every inversion. Here $x$ is a side. A repeat would force equality of residues. The check finds $k^2-1$ distinct signatures for each of the 715 eligible roots, totaling $295{,}369{,}731$ parallelograms. No comparison between different boards is needed.
+
+\sub{Balanced columns for $k\ge1100$}
+Group the parents by height $h$. Write $q$ for an individual parent's weight, $p$ for the number of parents in its group and $K$ for the number of columns per parent. For odd $k$ take $h=a$, $q=a(a+1)/3$, $p=12$, $K=2$. For even $k$ use $p=3$ and the following table.
+\begin{center}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Type & A & D & C & B\\
+\midrule
+Height $h$ & $a$ & $a+1$ & $b$ & $b+1$\\
+$3q$ & $a(a+1)$ & $b(a+1)$ & $b(b+1)$ & $a(b+1)$\\
+$K$ for odd $a$ & 8 & 6 & 4 & 3\\
+$K$ for even $a$ & 6 & 5 & 4 & 2\\
+\bottomrule
+\end{tabular}
+\end{center}
+In each group $K\equiv q\bmod 2$. Divide $(q-K)/2-K(pK-1)/2$ by $K$ with quotient $B$ and remainder $R$. Number rows $i$ and positions $j$ from zero. Use permutations $\pi_j(i)=i,p-1-i$ in successive pairs of positions. For odd $K$ use $(i+j)\bmod3$ in the first three positions, then pair the rest. Set
+\[
+ m_{ij}=2\big(B+pj+\pi_j(i)+\mathbf{1}_{\{j\ge K-R\}}\big)+1 .
+\]
+Each row sums to $q$ since $\sum_j\pi_j(i)=K(p-1)/2$. All labels are odd and different within a group. Their range is at most $2pK\le48$, and $|m_{ij}-q/K|\le pK+1\le25$ by the two endpoints.
+
+\page{07\quad / \quad SQUARE COUNTS, CONTINUED}{Why shapes cannot repeat within a group}
+For any label $m$ we have
+\[
+ \frac{(k-4)^2}{12K}-25\le m\le\frac{(k+4)^2}{12K}+25,
+ \qquad 12000<k^2/100\le m<k^2 .
+\]
+For two heights $h_2>h_1$, $K_2\le6$ and $K_2/K_1\le5/6$. Substitution gives
+\[
+ m_2\ge k^2/74,\qquad
+ \frac{m_1}{m_2}\le\frac56\frac{(k+4)^2+2400}{(k-4)^2-2400}<\frac78 .
+\]
+Both worst-case bounds hold at 1100 and improve thereafter.
+
+\sub{Two ways to match}
+The sides are $3W/h$ and $h/W$. Recall $G$ from Section 4. At odd remaining weight $j$ the width $W$ equals $G(m)$ times the indicated coefficient. Put $i=(m-j)/2$ and let $s(t)$ count binary ones.
+\begin{center}\small
+\begin{tabular}{@{}llcl@{}}
+\toprule
+Type & $j$ & Coefficient & $\ord(1/W)-2i$\\
+\midrule
+$X$ strip & $m,m-2,\ldots,25$ & $G(j-1)$ & $s(j-1)-s(m-1)$\\
+$Y$ strip & $m,m-2,\ldots,27$ & $1/G(j-2)$ & $2+s(j-3)-s(m-1)$\\
+$Z$ seed & $25$ & $G(24)w$ & $s(24)-s(m-1)+\ord(1/(25w))$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $w$ is an original seed width. Direct checks give $1/21\le w\le55/63$, largest adjacent smaller-to-larger ratio $384/385$, and $0\le\ord(1/(25w))\le8$. The order column follows from $\ord(t!)=t-s(t)$. The orders of $1/W$ are nonnegative, as they are differences of factorial orders plus the indicated seed term. Only the first $X$ strip has order zero, with $W=m$.
+
+A swapped match requires $W_1 W_2=h_1 h_2/3$, whose right side has nonnegative order. Both widths must therefore be their labels. But $m_1m_2\ge k^4/10000>(k+4)^2/12$. This rules out swapped matches everywhere.
+
+\sub{A product estimate}
+For odd $u$ and $d\ge1$ with $u-2d\ge1$, put $R(u,d)=G(u)/G(u-2d)$. Then
+\[
+ R(u,d)^2=\frac{u+1/2+c}{u-2d+1/2+c},\qquad
+ \frac1{4u-2}\le c=c(u,d)\le\frac1{4(u-2d+2)-2}.
+\]
+Indeed each inverse squared factor at $v=u,u-2,\ldots,u-2d+2$ equals
+$(1-1/v)^2=1-2/(v+1/2+1/(4v-2))$. Replacing the final shifts by either common extreme gives telescoping bounds. Continuity yields $c$.
+
+\sub{Equal heights}
+Here a direct match requires $W=W'$. The coefficients are ordered $Y<Z<X$, with successive group ratios at most $21/25$ and $55/63$. Inside each type they are distinct in a column. For $m>m'$ put $d=(m-m')/2\le24$. The estimate gives
+$1<G(m)/G(m')<\sqrt{1+48/12000}<385/384$.
+This excludes mixed types and two seed pieces. Two $X$ strips would need $j<j'$, contradicting the strictly larger order of $(m-1)!/(j-1)!$ than its primed counterpart.
+
+\page{07\quad / \quad SQUARE COUNTS, CONTINUED}{The last two comparisons}
+\sub{Two vertical strips at equal height}
+For a match of two $Y$ strips put $t=j-2$, $t'=j'-2$. We would have $t>t'$ and $R(m,d)=R(t,e)$ with $e=(t-t')/2$. Since $t<m$ and the factors $v/(v-1)$ decrease, $1\le e<d$. Writing $c_m=c(m,d)$, $c_t=c(t,e)$ and equating the two estimates gives
+\[
+ e(m+1/2+c_m)=d(t+1/2+c_t).
+\]
+Thus $m/d-1<t<m+1-m/d$. As $m>12000$ and $d\le24$, we have $t>499$, $t<m-2d+2$, $t-2e+2>450$. In particular $c_t>c_m$. This traps an integer strictly between zero and one,
+\[
+ 0<e(2m+1)-d(2t+1)=2(dc_t-ec_m)<48/(4\cdot450-2)<1 .
+\]
+This finishes the equal-height case.
+
+\sub{Unequal heights}
+Suppose $h_2>h_1$ and $W_2/W_1=h_2/h_1$. Write $L=\log_2 k$. Since $s(t)\le\log_2(t+1)\le2L$ for $t<k^2$, the order table gives $|\ord(1/W)-2i|\le2L+10$. Also $|\ord(h_2/h_1)|\le L$. Therefore
+\[
+ 2|i_2-i_1|\le5L+20,\qquad j_2-j_1>m_2/8-5L-20 .
+\]
+In particular $j_2>j_1$ and $j_2-2>m_2/9$, since $j_1\ge25$ and $m_2/72>5L-3$. The latter follows from $m_2\ge k^2/74$ for $k\ge1100$. The second tile cannot be a seed piece.
+
+If tile 2 is of type $X$, its coefficient is at least that of tile 1. Multiplying the factors in the ratio gives
+\[
+ \frac{W_2}{W_1}\ge\frac{G(m_2)}{G(m_1)}
+ \ge1+\frac{m_2-m_1}{2m_2}>1+\frac1{16}>\frac{k+4}{k-4}\ge\frac{h_2}{h_1}.
+\]
+If tile 2 is of type $Y$, then $W_2=R(m_2,i_2+1)<3$ by the product bound. An $X$ or $Z$ width in column 1 exceeds $G(m_1)/G(23)>\sqrt{m_1/24}>3$, so tile 1 must also have type $Y$. Now $2|i_2-i_1|\le5L$ because the two offsets of 2 cancel and the two differences of digit sums are each bounded in magnitude by $2L$.
+
+Compare the factors in the two products starting at their smallest arguments $j_1,j_2$. Each matched factor in the second product is smaller. Any excess factors there have the largest arguments $m_2,m_2-2,\ldots$ and number at most $5L/2$. Hence, with natural logarithms,
+\[
+ \log(W_2/W_1)\le\frac{5L/2}{k^2/74-5L}<\frac{2}{k+4}\le\log(h_2/h_1).
+\]
+The strict inequality is equivalent to $k^2>92.5(k+8)\log_2 k$, true at 1100 with increasing ratio thereafter. The last inequality uses $h_2-h_1\ge1$ and $\log x\ge1-1/x$. This contradiction proves the claim. Dilation clears all denominators. Since $26^2=676$ and $3\mid27$, this proves the full classification for $n\ge677$.\fin
+
+\page{08\quad / \quad OTHER CONTAINERS}{An exact eventual divisibility rule}
+A zonogon is a centrally symmetric convex polygon. Write a rational zonogon up to translation as $Z=[0,v_1]+\cdots+[0,v_s]$, using one generator per opposite pair of sides. Merge collinear sides and order the vectors in a half-open semicircle. In lattice coordinates put
+\[
+ d_{ij}=|\det(v_i,v_j)|,\quad a_{ij}=d_{ij}/g,\qquad D=\sum_{i<j}a_{ij},
+\]
+where the positive rational $g$ makes the $a_{ij}$ relatively prime positive integers as a family.
+
+\bx{\key{Theorem 3.}\enspace Every equal-area parallelogram tiling of $Z$ has count divisible by $D$. Every sufficiently large multiple of $D$ is achieved by a perfect parallelogram tiling with rational vertices. One dilation makes the coordinates integral.}
+
+\sub{Necessity by lifting edge directions}
+See [3,4] for three directions and [7] for the chain argument behind the general area identity. Include every extra direction used in the tiling in the list, with any representative vector. Split seams at every incident vertex. Assign a directed segment of displacement $t v_i$ the vector $t e_i$ in a space with a separate coordinate for each direction. The increments sum to zero around each tile. Every simple closed edge path bounds a union of tiles, so its sum vanishes too. Integrating along paths from one vertex gives consistent lifted coordinates.
+
+Project to coordinates $i,j$ and sum signed polygon areas by the shoelace formula. Interior segments cancel in pairs. A tile of this direction pair contributes its physical area in lattice units divided by $d_{ij}$ with sign fixed by the pair. All other tiles project to zero area. The projected outer boundary traces a unit square with pauses for any two original directions. For a pair involving an additional direction its projected area vanishes. Thus no extra direction occurs, and the total area in pair $i,j$ equals $d_{ij}$.
+
+For common area $A$, all $d_{ij}/A$ are integers. By Bézout's identity $g/A$ is integral as well, and the count is $D(g/A)$. This necessity also holds for arbitrary real tile vertices.
+
+\sub{Sufficiency and examples}
+There is a tiling by one parallelogram per pair of generators. Start with the first two segments. On adding $[0,v_j]$, sweep the old boundary chain facing $v_j$ along that vector. Each line in the new direction has its old interval extended at the forward endpoint. This generates one cell for each previous direction, with disjoint interiors. The cells have areas $a_{ij}g$. Section 4 gives the simultaneous perfect refinement with $a_{ij}N$ pieces per cell. \fin
+
+For a parallelogram $D=1$. For a triangular-grid hexagon with side lengths $a,b,c,a,b,c$,
+\[
+ D=(ab+bc+ca)/\gcd(ab,bc,ca)
+\]
+when the lengths are integers. The regular case gives 3. The lengths $1,2,3,1,2,3$ give 11. Cancellation of opposite edge lengths rules out an all-parallelogram tiling of any convex polygon lacking central symmetry.
+\par\key{A test case.}\enspace The program \cl{zonogon.py} verifies a perfect board with $143=11\cdot13$ parallelograms for the $1,2,3$ hexagon. Sweep the left and top of a $1$ by $2$ parallelogram along $(-3,3)$. Fill the three cells with single columns of weights $26,39,78$ and heights $2,1,3$ respectively. The area of each tile is $1/13$. A regular hexagon cannot have 143 parallelograms, since $3\nmid143$.
+
+\page{09\quad / \quad VERIFICATION AND SOURCES}{What can be independently checked}
+\sub{Reproduction}
+The companion archive contains a Python 3.10+ implementation using exact integer and rational arithmetic. Run the following in its extracted directory with assertions enabled.
+
+\begingroup\small
+\begin{verbatim}
+python3 prove.py
+python3 hexagons.py 154 > board.csv
+python3 check_board.py board.csv
+python3 effective.py
+python3 effective.py 38 ring38.csv
+python3 check_board.py ring38.csv
+python3 second/all_counts.py
+\end{verbatim}
+\endgroup
+The first command checks the finite proof and seed inequalities. The generator accepts any $n\ge73$, subject to memory and integer size. It uses the zero- or two-exception construction from 153 onward. The effective ring program verifies the square range and generates a board for any eligible root $k\ge28$. A column of even weight uses the transposed seed in the width formula of Section 4.
+
+The independent board reader reconstructs each convex hull from tight bounds on $x,y,-x-y$. It checks containment, determinant areas, distinct pairwise-distance multisets and cancellation of oriented edges against the outer boundary. Cancellation fixes the coverage multiplicity because it fixes every jump across a segment and the exterior multiplicity is zero. Up to 500 pieces it also tests each pair for interior overlap.
+
+A second proof in \cl{second/all\_counts.md} retains alternating strips in the clipped region. Its checker verifies 1,464 small cases and 4,853 polynomial sign tests. Both approaches share the four-region geometry and the published 24-piece seed. The supplementary notes include extensions of the refinement lemma and a necessary condition for a single exception in a general zonogon.
+
+\sub{Prior work and scope}
+{\small
+[1]\enspace Érika Roldán, \href{https://arxiv.org/abs/2612.12915}{arXiv 2612.12915}, Question 10.1, and the \href{https://github.com/ErikaRoldanRoa/sophie-taeuber-arp-problem/blob/601324d/README.md}{companion collection}. The present problem allows the board size to vary.
+
+[2]\enspace CazzoKenny, \href{https://github.com/cazzokenny/Sophie-Taeuber-Arp-Problem/tree/952d5c1/research/papers}{Sophie Taeuber-Arp studies}, especially 03 (the 75-piece board), 07 (counts coprime to six, four regions and strips), 19 (boundary moments and the square obstruction in the prime proof) and 20 (two exceptional tiles).
+
+[3]\enspace Agent 115, \href{https://github.com/FlareZ123/sniper/blob/45f5eec/problems/sophie-taeuber-arp-perfect-partitions/im-results/strip-barrier-agent115.md}{the three projected grids}, especially Section 3 on centrally symmetric hexagons.
+
+[4]\enspace wxhbjsdfz-cell, \href{https://github.com/wxhbjsdfz-cell/sophie-taeuber-arp/blob/6ae63ad/perfect-parallelograms/paper/perfect.tex}{Perfect lattice hexagons with prescribed piece counts}. The $3m$ result for $m\ge51$, column recurrence and schedules for that residue come from this preprint.
+
+[5]\enspace Victor Tao (platers) and contributors, \href{https://github.com/platers/mondrian-problem/blob/9d2c7c6/perfect/solution24.csv}{24-rectangle perfect square}. The original data and MIT license are included.
+
+[6]\enspace J. Richter-Gebert and G. M. Ziegler, \href{https://science-to-touch.com/Articles/jrg/13_BohneDress.pdf}{Zonotopal Tilings and the Bohne-Dress Theorem}, Section 2, for background on lifts and zonotopal tilings.
+
+[7]\enspace A. Ustinov, \href{https://publications.hse.ru/pubs/share/direct/1002019656.pdf}{Zonogons}, Kvant 9 (2024), Theorem 1(2), on intersecting chains of parallelograms.
+}
+\captext{Research draft for review. Prepared with AI assistance. Minimality of 73, a two-exception board at 75 and the least side lengths remain outside the claims. No assertion of publication priority is made.}
+\end{document}

@@ -1,0 +1,5 @@
+Certified coordinates: 1444 pieces, 101 digits in side.
+Common integer side has 312 digits
+PASS 1443 {'para': 1443}
+PASS 1444 {6: 1, 'para': 1443}
+PASS 1445 {5: 2, 'para': 1443}

@@ -1,4 +1,4 @@
-# Two bounds for the Sophie Taeuber-Arp problem
+# The Sophie Taeuber-Arp problem
 
 **Randal S. Pope** · 26 December 2026 · Research notes for independent review
 
@@ -8,6 +8,11 @@
 |---|---|---|
 | How small can the area difference be for every prescribed side? | $S_\triangle(n)\le 6000n^{2/3}$, with largest-to-smallest area ratio at most 12 in the same construction | [Proof](Honeycomb.pdf) · [LaTeX](Honeycomb.tex) |
 | How small can a perfect hexagon be? | Every integer side through 49 is excluded, giving $50\le n_{\rm perfect}\le504$ | [Computer-assisted argument](Perfect_side.pdf) · [LaTeX](Perfect_side.tex) |
+| Which piece counts occur in a perfect partition when the side can vary? | Every count from 73 onward. From 677 the minimum number of non-parallelograms is determined by divisibility by three and square status. | [Proof](counts/Perfect_Counts.pdf) · [Checks](counts/) |
+
+## A construction for every count from 73 onward
+
+For a count of at least 677, multiples of three require no exceptional pieces. Among all other counts a square requires one regular hexagon, and a nonsquare requires two exceptions, realized by pentagons. For example, a single common side admits 1,443, 1,444 and 1,445 pieces with exactly 1,443 parallelograms in each partition. These are sufficient thresholds. See the [count note and prior work](counts/) for the construction, the smaller cases and the extension to other centrally symmetric polygons.
 
 ## A weighted honeycomb
 
@@ -38,10 +43,10 @@ Download the [source archive](https://github.com/ecological/taeuber-arp-hexagons
 python3 verify.py
 ```
 
-This checks file integrity, the numerical estimates, five explicit partitions totaling 72,347 tiles, the inventories, and the coverage of the search records. It does **not** repeat the long traversals. The [reproduction guide](REPRODUCING.md) provides commands for a full rerun and for testing individual branches. The checks include a separate polygon validator and reconstructed placement tests. An independent complete replay is welcome.
+Run the [separate count checks](counts/#reproduce-the-proof-checks) for the perfect-count and exception theorems. The root command checks file integrity, the numerical estimates, five explicit partitions totaling 72,347 tiles, the inventories, and the coverage of the search records. It does **not** repeat the long traversals. The [reproduction guide](REPRODUCING.md) provides commands for a full rerun and for testing individual branches. The checks include a separate polygon validator and reconstructed placement tests. An independent complete replay is welcome.
 
 ## Context and disclosure
 
-The [paper](https://arxiv.org/abs/2612.12915) and its [companion record](https://github.com/ErikaRoldanRoa/sophie-taeuber-arp-problem/blob/601324d454173ce5c0462810a28e3c0ddce0867c/README.md) give the questions and context. The defect note builds on earlier work on sublinear defect and affine diagrams. See page 6 for credits, including the $5/6$ constructions. Neither note claims priority or external peer review.
+The [paper](https://arxiv.org/abs/2612.12915) and its [companion record](https://github.com/ErikaRoldanRoa/sophie-taeuber-arp-problem/blob/601324d454173ce5c0462810a28e3c0ddce0867c/README.md) give the questions and context. The defect note builds on earlier work on sublinear defect and affine diagrams. See page 6 for credits, including the $5/6$ constructions. These notes make no claim to priority or external peer review.
 
 I used OpenAI Codex extensively in developing the mathematics, implementing and running the searches, checking the arguments and preparing the notes. Corrections, independent reproductions and pointers to earlier results are welcome in [Issues](https://github.com/ecological/taeuber-arp-hexagons/issues).
